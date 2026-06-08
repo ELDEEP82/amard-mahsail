@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أمراض المحاصيل الحقلية والبستانية ومكافحتها</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface2: #1a2332;
+    --border: #1e2d42;
+    --accent: #22c55e;
+    --accent2: #16a34a;
+    --accent-glow: rgba(34,197,94,0.15);
+    --wrong: #ef4444;
+    --wrong-bg: rgba(239,68,68,0.1);
+    --correct-bg: rgba(34,197,94,0.1);
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --gold: #f59e0b;
+    --chapter: #3b82f6;
+    --chapter-glow: rgba(59,130,246,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(34,197,94,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(59,130,246,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(34,197,94,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,197,94,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--chapter-glow);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd;
+    font-size: 0.8rem;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  header h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  header h1 span {
+    color: var(--accent);
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ── Chapter Nav ── */
+  .chapter-nav {
+    display: flex;
+    gap: 10px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+
+  .chapter-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-btn.active {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chapter-btn.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .chapter-btn:not(.locked):hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .chapter-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* ── Progress ── */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .progress-count {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── Score Strip ── */
+  .score-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .score-card .val {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .score-card .lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .score-card.correct .val { color: var(--accent); }
+  .score-card.wrong .val { color: var(--wrong); }
+  .score-card.total .val { color: var(--gold); }
+
+  /* ── Question Card ── */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .q-number {
+    background: var(--accent-glow);
+    border: 1px solid rgba(34,197,94,0.25);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .q-chapter-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  /* ── Options ── */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.18s;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    transform: translateX(-3px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn.correct {
+    border-color: var(--accent);
+    background: var(--correct-bg);
+    color: #86efac;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+    color: #fca5a5;
+  }
+
+  .option-btn.reveal {
+    border-color: var(--accent);
+    background: var(--correct-bg);
+    opacity: 0.7;
+  }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'Tajawal', sans-serif;
+    margin-top: 2px;
+    transition: background 0.18s;
+  }
+
+  .option-btn.correct .opt-letter { background: var(--accent2); color: #fff; }
+  .option-btn.wrong .opt-letter { background: var(--wrong); color: #fff; }
+  .option-btn.reveal .opt-letter { background: var(--accent2); color: #fff; }
+
+  /* ── Explanation ── */
+  .explanation {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: rgba(34,197,94,0.05);
+    border-right: 3px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--text-dim);
+    animation: fadeUp 0.3s ease;
+  }
+
+  .explanation strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── Nav Buttons ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { background: #4ade80; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--wrong);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+  .btn-danger:hover { background: var(--wrong-bg); }
+
+  /* ── Results Screen ── */
+  .results-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeUp 0.5s ease;
+  }
+
+  .results-screen.show { display: block; }
+
+  .result-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+  }
+
+  .result-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .result-score-big {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin: 20px 0;
+  }
+
+  .result-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 20px 0 32px;
+    flex-wrap: wrap;
+  }
+
+  .rb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rb-val {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .rb-lbl {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ── Filter Toolbar ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .filter-btn.active {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Divider */
+  .chapter-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 24px;
+  }
+
+  .chapter-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .chapter-divider-label {
+    background: var(--chapter-glow);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #93c5fd;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-family: 'Tajawal', sans-serif;
+    white-space: nowrap;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  @media (max-width: 600px) {
+    .score-strip { grid-template-columns: repeat(3, 1fr); }
+    .q-text { font-size: 0.97rem; }
+    .option-btn { font-size: 0.88rem; }
+    header h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div class="container">
+
+  <header>
+    <div class="header-badge">
+      <span>🌾</span>
+      أمراض المحاصيل الحقلية والبستانية ومكافحتها
+    </div>
+    <h1>بنك أسئلة <span>تفاعلي</span></h1>
+    <p>اختبر معرفتك واستعد للامتحانات</p>
+  </header>
+
+  <!-- Chapter Navigation -->
+  <div class="chapter-nav" id="chapterNav">
+    <button class="chapter-btn active" data-chapter="1" onclick="filterChapter(1)">
+      <span class="chapter-dot"></span> الفصل الأول: أمراض القمح
+    </button>
+    <button class="chapter-btn" data-chapter="2" onclick="filterChapter(2)">
+      <span class="chapter-dot"></span> الفصل الثاني: أمراض الذرة والبقوليات
+    </button>
+    <button class="chapter-btn locked" data-chapter="3">
+      <span class="chapter-dot"></span> الفصل الثالث (قريباً)
+    </button>
+  </div>
+
+  <!-- Quiz Mode -->
+  <div id="quizMode">
+    <!-- Progress -->
+    <div class="progress-bar-wrap">
+      <span class="progress-label">التقدم</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <span class="progress-count" id="progressCount">0 / 0</span>
+    </div>
+
+    <!-- Score Strip -->
+    <div class="score-strip">
+      <div class="score-card correct">
+        <div class="val" id="scoreCorrect">0</div>
+        <div class="lbl">✅ صحيح</div>
+      </div>
+      <div class="score-card wrong">
+        <div class="val" id="scoreWrong">0</div>
+        <div class="lbl">❌ خطأ</div>
+      </div>
+      <div class="score-card total">
+        <div class="val" id="scoreTotal">0</div>
+        <div class="lbl">🏆 النتيجة%</div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+      <button class="filter-btn" onclick="setFilter('unanswered', this)">لم يُجب</button>
+      <button class="filter-btn" onclick="setFilter('wrong', this)">الأخطاء فقط</button>
+    </div>
+
+    <!-- Questions -->
+    <div id="questionsContainer"></div>
+
+    <!-- Bottom Nav -->
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="resetQuiz()">🔄 إعادة المحاولة</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitAll()" disabled>
+        إنهاء الاختبار ✓
+      </button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-screen" id="resultsScreen">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <div class="result-title" id="resultTitle">ممتاز!</div>
+    <div class="result-score-big" id="resultPct">0%</div>
+    <div class="result-breakdown">
+      <div class="rb-item">
+        <span class="rb-val" style="color:var(--accent)" id="rbCorrect">0</span>
+        <span class="rb-lbl">إجابات صحيحة</span>
+      </div>
+      <div class="rb-item">
+        <span class="rb-val" style="color:var(--wrong)" id="rbWrong">0</span>
+        <span class="rb-lbl">إجابات خاطئة</span>
+      </div>
+      <div class="rb-item">
+        <span class="rb-val" style="color:var(--gold)" id="rbTotal">0</span>
+        <span class="rb-lbl">إجمالي الأسئلة</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="resetQuiz()" style="margin: 0 auto;">🔄 إعادة الاختبار</button>
+    <button class="btn btn-secondary" onclick="reviewWrong()" style="margin: 12px auto 0; display:flex;">👁 مراجعة الأخطاء</button>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATA — أسئلة أمراض القمح
+// ═══════════════════════════════════════════
+const questions = [
+
+  // ── المجموعة الأولى ─────────────────────
+  {
+    id: 1, chapter: 1, group: "المجموعة الأولى",
+    text: "أي من الأعراض التالية يُعد مميزاً للإصابة الشديدة بمرض عفن الجذور في بادرات القمح؟",
+    options: [
+      "ظهور بثرات برتقالية مصفرة مسطحة على كلا سطحي الورقة",
+      "تلون الجذر الرئيسي باللون البني وامتداد التلون لمنطقة التاج مما يؤدي إلى حدوث الرقاد",
+      "خروج السنابل مغطاة بغشاء شفاف رقيق يتمزق ليخرج منه مسحوق أسود",
+      "ظهور بقع بيضاء لامعة قصديرية اللون على الأوراق العلوية"
+    ],
+    correct: 1,
+    explanation: "تهاجم الفطريات المسببة للمرض الجذور مسببة تعفنها وتلونها بالبني، وعندما تشتد الإصابة لا يقوى الجذر على حمل النبات فيحدث الرقاد."
+  },
+  {
+    id: 2, chapter: 1, group: "المجموعة الأولى",
+    text: "مزارع قمح لاحظ ظهور بثرات مسحوقية منفصلة مرتبة في صفوف طولية موازية لمحور الورقة خلال شهر مارس. ما هو المرض المرجح والظروف المناخية التي ساعدت على انتشاره؟",
+    options: [
+      "الصدأ الأصفر؛ درجات حرارة منخفضة (٥-١٢°م ليلاً) ورطوبة مرتفعة",
+      "صدأ الساق؛ درجات حرارة مرتفعة (٢٥-٣٥°م) ورطوبة عالية",
+      "صدأ الأوراق؛ درجات حرارة معتدلة (٢٠-٢٥°م) وتوافر ماء حر",
+      "التبقع السبتوري؛ درجات حرارة مرتفعة وجفاف"
+    ],
+    correct: 0,
+    explanation: "الصدأ الأصفر (المخطط) يتميز بترتيب بثراته في صفوف طولية موازية لمحور الورقة، وهو يناسبه درجات الحرارة المنخفضة نسبياً والرطوبة المرتفعة."
+  },
+  {
+    id: 3, chapter: 1, group: "المجموعة الأولى",
+    text: "في دورة حياة مرض التفحم السائب (Ustilago segetum var. tritici)، كيف تنتقل الإصابة لضمان تجدد المرض في الموسم التالي؟",
+    options: [
+      "ينمو الفطر في التربة ويهاجم جذور البادرات قبل خروجها فوق سطح التربة",
+      "تنتقل الجراثيم عبر الحشرات الثاقبة الماصة التي تتغذى على عصارة النبات",
+      "تقع الجراثيم التيليتية في التربة وتنتظر للموسم القادم لتصيب الأوراق السفلية مباشرة",
+      "تتطاير الجراثيم وتسقط على مياسم أزهار النباتات السليمة لتتكون حبة حاملة للمرض تبدو ظاهرياً سليمة"
+    ],
+    correct: 3,
+    explanation: "جراثيم الفطر المتطايرة تسقط على مياسم أزهار النباتات السليمة، وبذلك تتكون حبة مصابة لا تختلف عن السليمة في شكلها وحجمها، وعند زراعتها يتكرر المرض."
+  },
+  {
+    id: 4, chapter: 1, group: "المجموعة الأولى",
+    text: "عند فحص حقل قمح، وُجدت كرات حبوب منتفخة تحتوي على مسحوق أسود ذو رائحة تشبه السمك المتعفن. ما هو المركب المسؤول عن هذه الرائحة؟",
+    options: [
+      "التوكسين الفطري فيوزاريوم (Fusarium toxin)",
+      "تراي ميثايل أمين (Tri-Methylamine)",
+      "البكتيريا المفرزة للزوائد (Xanthomonas exudates)",
+      "حمض الساليسيليك (Salicylic acid)"
+    ],
+    correct: 1,
+    explanation: "مادة تراي ميثايل أمين هي التي تتواجد في الكرات التفحمية لمرض التفحم النتن وتعطيه رائحة السمك المتعفن الكريهة المميزة."
+  },
+  {
+    id: 5, chapter: 1, group: "المجموعة الأولى",
+    text: "للحد من انتشار مرض تبقع الأستيموفيليم (Stemphylium vesicarium)، أي من التوصيات التالية تُعد صحيحة بخصوص التسميد؟",
+    options: [
+      "زيادة جرعات التسميد الأزوتي لتعويض الأوراق التالفة بسرعة",
+      "منع التسميد البوتاسي تماماً خلال مرحلة التفريع",
+      "عدم الإفراط في التسميد الأزوتي والاهتمام بالتسميد الفوسفاتي والبوتاسي",
+      "الاعتماد الكلي على التسميد العضوي وتجاهل الأسمدة الفوسفاتية"
+    ],
+    correct: 2,
+    explanation: "للوقاية من المرض يراعى عدم الإفراط في التسميد الآزوتي، مع ضرورة الاهتمام بالتسميد الفوسفاتي والبوتاسي لتقوية النبات."
+  },
+  {
+    id: 6, chapter: 1, group: "المجموعة الأولى",
+    text: "ما هو العرض المميز للإصابة بمرض لفحة السنابل أو الجرب (Fusarium graminearum) في مرحلة متقدمة من نمو القمح؟",
+    options: [
+      "ظهور بثرات بنية داكنة متلاحمة تترك أثراً على اليد وتتركز على الساق",
+      "خروج السنابل مبكراً بيومين إلى أربعة أيام وتكون الأغماد منفرجة بداخلها كتل مسحوقية",
+      "ظهور خطوط طولية بنية على الأوراق يرافقها إفراز لزج يجف مكوناً قشرة صفراء",
+      "تفقد السنابل لونها الأخضر وتصبح بيضاء مع مشاهدة نموات فطرية حمراء أو أرجوانية على العصافات"
+    ],
+    correct: 3,
+    explanation: "العرض النموذجي للفحة السنابل: تفقد السنابل لونها وتبيض، وتظهر نموات فطرية حمراء أو أرجوانية، وتكون الحبوب ضامرة وجيرية المظهر."
+  },
+  {
+    id: 7, chapter: 1, group: "المجموعة الأولى",
+    text: "متى تشتد الإصابة بمرض التبقع السبتوري (Mycosphaerella graminicola)، وما هو التركيب الدقيق الذي يتكشف على البقع ليميز هذا المرض؟",
+    options: [
+      "تشتد في مرحلة تكوين السنابل، وتتميز بتكون بكنيديات سوداء اللون على البقع",
+      "تشتد في مرحلة البادرة، وتتميز بوجود إفرازات بكتيرية لزجة بيضاء",
+      "تشتد عند الحصاد، وتتميز بتكون جراثيم تيليتية سوداء محددة الشكل",
+      "تشتد في مرحلة التفريع، وتتميز بتكون هالة بيضاء خالية من أي تراكيب"
+    ],
+    correct: 0,
+    explanation: "تشتد الإصابة في مرحلة تكوين السنابل، ويتكشف على البقع المتكونة (على الأوراق والقنابع والسنابل) بكنيديات سوداء اللون."
+  },
+  {
+    id: 8, chapter: 1, group: "المجموعة الأولى",
+    text: "لاحظت بقعاً صغيرة بيضاوية على الأوراق السفلية للقمح، استطالت وأصبحت بنية وتلاحمت لتغطي مساحة كبيرة وقد تصيب العصافات. ما هو المسبب المرضي؟",
+    options: [
+      "فطر Stemphylium vesicarium",
+      "فطر Alternaria triticina",
+      "فطر Mycosphaerella graminicola",
+      "بكتيريا Pseudomonas syringae"
+    ],
+    correct: 1,
+    explanation: "فطر Alternaria triticina المسبب لـ'لفحة الألترناريا' يبدأ بظهور بقع صغيرة بيضاوية تستطيل وتتحول للبني وتلتحم لتغطي مساحة كبيرة."
+  },
+  {
+    id: 9, chapter: 1, group: "المجموعة الأولى",
+    text: "ما هو المرض البكتيري الذي يؤدي إلى ظهور حزم من الأنسجة الميتة متبادلة مع الأنسجة السليمة على السفا، وتتكون إفرازات تجف لتشكل قشوراً بيضاء هشة، وقد يجعل السنابل إسفنجية؟",
+    options: [
+      "تخطط الأوراق البكتيري (Xanthomonas translucens)",
+      "لفحة الأوراق (Pseudomonas syringae)",
+      "إسوداد قشرة الحبة (Xanthomonas campestris pv translucens)",
+      "التبقع السبتوري (Septoria tritici)"
+    ],
+    correct: 2,
+    explanation: "يتميز هذا المرض بظهور حزم من الأنسجة الميتة متبادلة مع السليمة على السفا، وتتكون إفرازات بكتيرية تجف مكونة قشوراً بيضاء هشة."
+  },
+  {
+    id: 10, chapter: 1, group: "المجموعة الأولى",
+    text: "في إجراءات المكافحة للأمراض البكتيرية في القمح، لماذا يُنصح دائماً بمكافحة حشرة المن والحشرات الثاقبة الماصة؟",
+    options: [
+      "لأن الحشرات تتغذى على الفطريات النافعة التي تقاوم البكتيريا",
+      "لأن إفرازات البكتيريا تعتبر سامة للحشرات مما يؤدي لتسمم التربة",
+      "لأن هذه الحشرات هي العائل الأساسي الذي تتكاثر بداخله البكتيريا",
+      "لأن هذه الحشرات تُحدث جروحاً في أنسجة النبات تسهل دخول البكتيريا وانتشارها"
+    ],
+    correct: 3,
+    explanation: "المسبب المرضي البكتيري يدخل للنباتات غالباً عن طريق الجروح، ومكافحة الحشرات الثاقبة الماصة (مثل المن) يمنع إحداث هذه الجروح ويحد من انتشار المرض."
+  },
+
+  // ── المجموعة الثانية ────────────────────
+  {
+    id: 11, chapter: 1, group: "المجموعة الثانية",
+    text: "إلى جانب تعفن الجذور ومنطقة التاج، ما هو العرض المميز الذي يظهر على حبوب القمح عند إصابتها بالفطريات المسببة لمرض عفن الجذور؟",
+    options: [
+      "تصبح الحبة جيرية المظهر وسهلة الكسر",
+      "تتكون بقع بنية داكنة على الطرف الجنيني للحبة",
+      "تنتفخ الحبة وتمتلئ بمسحوق أسود",
+      "تتغطى الحبة بقشرة بيضاء هشة"
+    ],
+    correct: 1,
+    explanation: "الفطريات المسببة لعفن الجذور تصيب جميع أجزاء النبات، وعند وصولها للحبوب تؤدي إلى ظهور بقع بنية داكنة تحديداً على الطرف الجنيني."
+  },
+  {
+    id: 12, chapter: 1, group: "المجموعة الثانية",
+    text: "كم تبلغ نسبة الخسارة المتوسطة التي يسببها مرض صدأ الأوراق في القمح، وما هو المظهر الذي تتخذه البثرات في نهاية الموسم؟",
+    options: [
+      "١٠-٢٠٪؛ وتتحول البثرات للون الأبيض",
+      "٤٠٪؛ وتلتحم البثرات لتغطي الساق بالكامل",
+      "٣٠٪؛ وتتكون بثرات مستديرة لونها أسود",
+      "لا يسبب خسارة تذكر؛ وتختفي البثرات تماماً"
+    ],
+    correct: 2,
+    explanation: "صدأ الأوراق يسبب خسارة تقدر بحوالي ٣٠٪، وفي نهاية الموسم تتكون بثرات سوداء مستديرة."
+  },
+  {
+    id: 13, chapter: 1, group: "المجموعة الثانية",
+    text: "ما هي الطريقة الميكانيكية الصحيحة للتعامل مع السنابل المصابة بمرض التفحم السائب بمجرد ظهورها في الحقل؟",
+    options: [
+      "رش السنبلة بالماء فوراً لمنع تطاير الجراثيم",
+      "تقطيع النبات بالكامل وتركه كسماد عضوي في التربة",
+      "حصد السنابل المصابة مبكراً وخلطها مع الحبوب السليمة بعد الغسيل",
+      "وضع السنبلة المريضة في كيس من الورق ونزعها باحتراس ثم حرقها"
+    ],
+    correct: 3,
+    explanation: "وضع الكيس الورقي يمنع تمزق الغشاء الرقيق وتطاير الجراثيم السوداء بالهواء وانتقالها للأزهار السليمة، ثم يتم التخلص منها بالحرق."
+  },
+  {
+    id: 14, chapter: 1, group: "المجموعة الثانية",
+    text: "أي من الخصائص التالية تُميز بثرات مرض صدأ الساق الأسود (Puccinia graminis) عن غيره من الأصداء؟",
+    options: [
+      "تكون في صفوف طولية منتظمة وتفضل الجو البارد",
+      "تكون مرتفعة عن السطح، غير محددة الشكل، تلتحم مع بعضها، وتترك أثراً على اليد عند ملامستها",
+      "تقتصر الإصابة بها على السطح العلوي للأوراق فقط",
+      "تكون مستديرة صغيرة ولا تلتحم مع بعضها أبداً"
+    ],
+    correct: 1,
+    explanation: "هذه هي الصفة التشخيصية الدقيقة لصدأ الساق؛ تلتحم بثراته وتترك مسحوقاً صدئياً على اليد، ويصيب كل الأجزاء الخضرية خاصة الساق."
+  },
+  {
+    id: 15, chapter: 1, group: "المجموعة الثانية",
+    text: "في أي مرحلة عمرية من حياة نبات القمح تحدث الإصابة الأساسية بمرض التفحم النتن (Tilletia caries)؟",
+    options: [
+      "أثناء فترة إزهار السنابل",
+      "في مرحلة البادرة قبل ظهورها فوق سطح التربة",
+      "عند بداية تكوين السنابل في الغمد",
+      "في مرحلة نضج الحبوب"
+    ],
+    correct: 1,
+    explanation: "عكس التفحم السائب الذي يصيب الأزهار، فطر التفحم النتن يصيب البادرات تحت سطح التربة وينمو جهازياً داخل أنسجة النبات حتى يصل للسنبلة."
+  },
+  {
+    id: 16, chapter: 1, group: "المجموعة الثانية",
+    text: "إذا حدثت إصابة مبكرة جداً بفطر Fusarium graminearum المسبب لمرض الجرب، فما هو الأثر المتوقع على البادرات والحبوب الناتجة؟",
+    options: [
+      "تموت البادرات وتتعفن الجذور، وتكون الحبوب ضامرة جيرية المظهر سهلة الكسر",
+      "تتقزم البادرات بشدة وتتكون حبوب منتفخة سوداء",
+      "تصاب البادرات بتبقعات بيضاء وتنتج حبوباً سليمة حاملة للمرض",
+      "لا تتأثر البادرات، بل تظهر الأعراض فقط وقت الحصاد كقشور بيضاء"
+    ],
+    correct: 0,
+    explanation: "الإصابة المبكرة تدمر البادرات وتسبب عفن جذور، وأي حبوب متكونة تصبح ضامرة جيرية المظهر سهلة الكسر."
+  },
+  {
+    id: 17, chapter: 1, group: "المجموعة الثانية",
+    text: "ما هي نسبة النقص المتوقعة في الإنتاج عند حدوث إصابة شديدة بمرض التبقع السبتوري، وأين تبدأ البقع في الظهور أولاً؟",
+    options: [
+      "تصل إلى ٤٠٪؛ وتبدأ على القنابع والسفا",
+      "تصل إلى ١٠-٢٠٪؛ وتبدأ على الأوراق السفلية للنبات",
+      "تصل إلى ٣٠٪؛ وتبدأ على السطح العلوي للأوراق العليا",
+      "تصل إلى ١٠٠٪؛ وتبدأ على منطقة التاج"
+    ],
+    correct: 1,
+    explanation: "المرض يبدأ دائماً كبقع صفراء صغيرة على الأوراق السفلية الأقرب للتربة، وفي الإصابة الشديدة يقلل المحصول ١٠-٢٠٪."
+  },
+  {
+    id: 18, chapter: 1, group: "المجموعة الثانية",
+    text: "ما هو التأثير الفسيولوجي المباشر لمرض إسوداد قشرة الحبة البكتيري إذا أصاب السنابل قبل مرحلة إخصاب الأزهار؟",
+    options: [
+      "يمنع خروج السنبلة من الغمد تماماً",
+      "يتسبب في انحناء السنبلة وسقوطها على الأرض",
+      "يحدث عقماً جزئياً أو كلياً حسب شدة الإصابة",
+      "يؤدي لانتفاخ الحبوب وتحولها لكتلة من البكتيريا اللزجة"
+    ],
+    correct: 2,
+    explanation: "الإصابة قبل الإخصاب تسبب العقم (لا تتكون حبوب من الأساس)، أما إذا حدثت بعد الإخصاب فتسبب ضموراً في الحبوب."
+  },
+  {
+    id: 19, chapter: 1, group: "المجموعة الثانية",
+    text: "للوقاية من مرض الصدأ الأصفر كيميائياً، متى يُنصح ببدء رش المبيدات الفطرية الوقائية؟",
+    options: [
+      "بداية من منتصف شهر يناير ويُكرر كل ١٥ يوماً",
+      "بمجرد ظهور السنابل في شهر أبريل",
+      "بعد الحصاد لتطهير التربة",
+      "في منتصف شهر مارس لمرة واحدة فقط"
+    ],
+    correct: 0,
+    explanation: "لأن المرض يفضل درجات الحرارة المنخفضة ويبدأ في أواخر فبراير، فإن المكافحة الوقائية يجب أن تبدأ مبكراً في منتصف يناير."
+  },
+  {
+    id: 20, chapter: 1, group: "المجموعة الثانية",
+    text: "في حالات الإصابة الشديدة بمرض لفحة الأوراق البكتيرية (Pseudomonas syringae) حيث تتحول البقع للون الأبيض القصديري، ما هو المصير النهائي لأوراق النبات؟",
+    options: [
+      "تتجعد وتلتف حول الساق لحمايتها",
+      "تموت جميع الأوراق وتسقط مما يسبب خسائر كبيرة في المحصول",
+      "تظل خضراء من الحواف وتجف من المنتصف فقط",
+      "تتحول الأوراق إلى اللون الأسود اللامع ولا تسقط"
+    ],
+    correct: 1,
+    explanation: "البكتيريا تدمر أنسجة الورقة، والنتيجة الحتمية للإصابة الشديدة هي موت الأوراق بالكامل وسقوطها، مما يحرم النبات من مصنع الغذاء."
+  },
+
+  // ── المجموعة الثالثة ────────────────────
+  {
+    id: 21, chapter: 1, group: "المجموعة الثالثة",
+    text: "إذا أصابت فطريات عفن الجذور أوراق نبات القمح، فما هو العرض المتوقع على الأوراق؟",
+    options: [
+      "بقع بيضاء قصديرية لامعة",
+      "بقع مستطيلة أو بيضاوية الشكل ذات لون بني داكن",
+      "بثرات مسحوقية صفراء تترتب في خطوط",
+      "هالة صفراء بداخلها نقطة سوداء"
+    ],
+    correct: 1,
+    explanation: "الفطريات المسببة لعفن الجذور تصيب جميع أجزاء النبات، وعند إصابتها للأوراق تؤدي إلى ظهور بقع مستطيلة/بيضاوية ذات اللون البني الداكن."
+  },
+  {
+    id: 22, chapter: 1, group: "المجموعة الثالثة",
+    text: "ما هي درجات الحرارة المثلى التي ينشط فيها مرض صدأ الساق الأسود وتجعله ينتشر بصورة وبائية؟",
+    options: [
+      "٥ - ١٢ درجة مئوية",
+      "١٢ - ٢٣ درجة مئوية",
+      "٢٠ - ٢٥ درجة مئوية",
+      "٢٥ - ٣٥ درجة مئوية"
+    ],
+    correct: 3,
+    explanation: "على عكس الصدأ الأصفر الذي يحب البرودة، فإن صدأ الساق الأسود يفضل درجات الحرارة المرتفعة (٢٥-٣٥ مئوية) مع الرطوبة العالية لكي ينتشر كوباء."
+  },
+  {
+    id: 23, chapter: 1, group: "المجموعة الثالثة",
+    text: "كيف يمكن للمزارع الخبير أن يلاحظ مبكراً السنابل المصابة بالتفحم السائب في الحقل مقارنة بالسنابل السليمة؟",
+    options: [
+      "السنابل المصابة تظهر قبل السليمة بحوالي ٢-٤ أيام",
+      "السنابل المصابة تتأخر في الظهور لمدة أسبوع",
+      "السنابل المصابة تكون أطول من السليمة بضعفين",
+      "السنابل المصابة تخرج متدلية للأسفل دائماً"
+    ],
+    correct: 0,
+    explanation: "من العلامات المميزة جداً لهذا المرض في الحقل أن السنابل المصابة تسبق السنابل السليمة في الظهور (الطرد) بحوالي يومين إلى أربعة أيام."
+  },
+  {
+    id: 24, chapter: 1, group: "المجموعة الثالثة",
+    text: "في مرض التفحم النتن، كيف يبدو الشكل الظاهري للحبة المصابة مقارنة بالحبة السليمة قبل فركها؟",
+    options: [
+      "أكبر حجماً، بيضاء اللون، ومجعدة",
+      "أصغر حجماً، ذات لون بني فاتح، ومنتفخة وكروية الشكل",
+      "متطاولة جداً، خضراء اللون، وصلبة",
+      "ضامرة، جيرية المظهر، وبها بقع حمراء"
+    ],
+    correct: 1,
+    explanation: "الحبوب المصابة بالتفحم النتن تصبح أصغر، منتفخة، كروية الشكل، ولونها بني فاتح، وبداخلها الكتل التفحمية."
+  },
+  {
+    id: 25, chapter: 1, group: "المجموعة الثالثة",
+    text: "ما هي الممارسة الزراعية (المتعلقة بالبذور والزراعة) التي يجب تجنبها للوقاية من مرض تبقع الأستيموفيليم؟",
+    options: [
+      "الزراعة في خطوط واسعة",
+      "حرق بقايا المحصول السابق",
+      "الزراعة الكثيفة",
+      "زراعة تقاوي خالية من الإصابة"
+    ],
+    correct: 2,
+    explanation: "الزراعة الكثيفة تزيد من الرطوبة حول النباتات وتقلل التهوية، مما يهيئ ظروفاً مثالية لانتشار الفطر، لذا يوصى بتجنبها."
+  },
+  {
+    id: 26, chapter: 1, group: "المجموعة الثالثة",
+    text: "في مرض التبقع السبتوري، أين يكون موقع البقع الأخطر على نصل الورقة والذي قد يؤدي إلى موت الورقة بالكامل وسقوطها؟",
+    options: [
+      "البقع الموجودة على الحواف الخارجية للورقة",
+      "البقع القريبة من قمة الورقة",
+      "البقع القريبة من قاعدة نصل الأوراق",
+      "البقع الموجودة على العرق الوسطي فقط"
+    ],
+    correct: 2,
+    explanation: "إذا تركزت الإصابة بالقرب من قاعدة النصل، فإن ذلك يعيق حركة العصارة ويؤدي إلى موت الورقة السفلية وسقوطها."
+  },
+  {
+    id: 27, chapter: 1, group: "المجموعة الثالثة",
+    text: "في حالات الإصابة الشديدة بمرض تخطط الأوراق البكتيري (Xanthomonas translucens)، ماذا يحدث للسنابل؟",
+    options: [
+      "تستطيل السنابل بشكل مبالغ فيه",
+      "تتساقط السنابل بمجرد طردها",
+      "قد لا تخرج السنابل من أغمادها",
+      "تتحول السنابل إلى كتل تفحمية سوداء"
+    ],
+    correct: 2,
+    explanation: "المرض يؤثر بشدة على نمو النبات، لدرجة أن السنابل قد تفشل في الخروج (الطرد) من الغمد، ويظهر عليها وعلى حواملها الإفرازات البكتيرية الصفراء."
+  },
+
+  // ══════════════════════════════════════════════
+  //  الفصل الثاني: أمراض الذرة والبقوليات
+  // ══════════════════════════════════════════════
+
+  // ── المجموعة الأولى: أمراض الذرة ───────────
+  {
+    id: 28, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "متى وأين تم عزل وتسمية الفطر (Cephalosporium maydis) المسبب لمرض الذبول المتأخر في الذرة لأول مرة عالمياً؟",
+    options: [
+      "عام ١٩٥٠ في الولايات المتحدة الأمريكية",
+      "عام ١٩٦٢ في مصر",
+      "عام ١٩٧٠ في أوروبا",
+      "عام ١٩٨٠ في الهند"
+    ],
+    correct: 1,
+    explanation: "تم عزل هذا الفطر وتسميته كفطر جديد لأول مرة في مصر عام ١٩٦٢، ولم يكن معروفاً قبل ذلك في أي دولة من دول العالم."
+  },
+  {
+    id: 29, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "في مرض الذبول المتأخر (Cephalosporium maydis)، متى تبدأ الأعراض في الظهور بوضوح وما هو العرض المميز على الساق؟",
+    options: [
+      "في مرحلة البادرة؛ بقع بيضاء على الأوراق",
+      "بعد ٣٥ يوماً من التزهير؛ خطوط بنية محمرة على السلاميات السفلى مع انكماش الساق",
+      "عند الحصاد؛ تعفن الكيزان بالكامل وإفراز سائل لزج",
+      "بعد شهر من الزراعة؛ ذبول طري واصفرار عام"
+    ],
+    correct: 1,
+    explanation: "تبدأ الأعراض بعد ٣٥ يوماً من التزهير كخطوط على الأوراق، ثم تظهر على سلاميات الساق السفلى خطوط بنية محمرة قد تمتد للسلامية الخامسة مصحوبة بانكماش وتجعد الساق."
+  },
+  {
+    id: 30, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "زراعة الذرة في أراضٍ سبق زراعتها بأي محصول في العام السابق يقلل من نسبة الإصابة بمرض الذبول المتأخر؟",
+    options: [
+      "القمح",
+      "القطن",
+      "الأرز",
+      "البرسيم"
+    ],
+    correct: 2,
+    explanation: "زراعة الذرة في الأراضي التي سبق زراعتها بالأرز في العام السابق يقلل إلى حد كبير من نسبة الإصابة بهذا المرض."
+  },
+  {
+    id: 31, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "ما هو السبب البيئي الرئيسي لظهور حالة عفن الجذور المبكر (Early season root rot) في الذرة الشامية خلال مرحلة النمو الخضري؟",
+    options: [
+      "الرياح الشديدة التي تكسر الجذور",
+      "نقص الأكسجين في التربة نتيجة سوء التهوية والإسراف في الري خاصة في التربة الثقيلة",
+      "زراعة أصناف غير مقاومة للفيروسات",
+      "العطش الشديد والجفاف"
+    ],
+    correct: 1,
+    explanation: "يرجع السبب إلى نقص الأكسجين في التربة نتيجة سوء التهوية حول الجذور، وهذا يحدث بسبب الإسراف في الري وعدم الصرف الجيد خاصة في التربة الثقيلة."
+  },
+  {
+    id: 32, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "مزارع رش حقل الذرة بالمبيدات في جو حار (٣٥°م) ورطوبة عالية، ثم لاحظ تساقط النباتات مع تحول السلاميات القاعدية لكتلة لينة متعفنة ذات رائحة كريهة ويخرج منها سائل لزج. ما هو المرض والمسبب؟",
+    options: [
+      "عفن الجذور المتسبب عن فطر Pythium",
+      "الذبول المتأخر المتسبب عن فطر Cephalosporium maydis",
+      "عفن الساق البكتيري المتسبب عن بكتيريا Erwinia chrysanthemi pv. zeae",
+      "التبرقش الفيروسي"
+    ],
+    correct: 2,
+    explanation: "هذا المرض يظهر وبائياً في أعقاب الرش بالمبيدات في الجو الحار. تتميز أعراضه بتحول السلاميات القاعدية لكتلة لينة متحللة، وعند الضغط يخرج سائل مائي لزج برائحة كريهة مميزة."
+  },
+  {
+    id: 33, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "فطر (Pythium) المسبب لعفن البذور وموت البادرات في الذرة، كيف يقضي فترة الشتاء في الأنسجة الميتة أو في التربة؟",
+    options: [
+      "على هيئة جراثيم بيضية (Oospores)",
+      "على هيئة أجسام حجرية صلبة (Sclerotia)",
+      "على هيئة جراثيم كونيدية",
+      "على هيئة جراثيم تيليتية"
+    ],
+    correct: 0,
+    explanation: "يقضي الفطر فترة الشتاء بتكوين الجراثيم البيضية (Oospore) في الأنسجة الميتة أو التربة، وعندما تتوافر الظروف تنبت لتعطي حويصلة بها جراثيم هدبية."
+  },
+  {
+    id: 34, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "ما هو الاسم الذي يُطلق على المرض الذي يسببه فطر (Rhizoctonia solani) تحديداً في محصول البرسيم؟",
+    options: [
+      "اللفحة المتأخرة (Late Blight)",
+      "عفن القاعدة في البرسيم (Crown Bud rot)",
+      "الذبول الوعائي",
+      "التبقع البني"
+    ],
+    correct: 1,
+    explanation: "تتقدم الإصابة في البرسيم لقاعدة النبات والجذور ويحدث تشقق لأنسجة البراعم وقاعدة الساق، ويُعرف المرض في البرسيم باسم عفن القاعدة (Crown Bud rot)."
+  },
+  {
+    id: 35, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "كيف يهاجم الفطر (Rhizoctonia solani) نباتات البقوليات لاختراق أنسجتها؟",
+    options: [
+      "عن طريق الجراثيم المحمولة بالرياح فقط",
+      "مكوناً هيفات عدوى (Infection cushion) أو عن طريق هيفا فردية خلال الفتحات الطبيعية أو الجروح",
+      "بمساعدة الحشرات الثاقبة الماصة",
+      "عن طريق الجراثيم الهدبية السابحة في الماء"
+    ],
+    correct: 1,
+    explanation: "الفطر يهاجم النباتات مكوناً تراكيب تسمى هيفات عدوى (Infection cushion) أو يخترق بهيفا فردية من خلال الجروح والفتحات الطبيعية."
+  },
+  {
+    id: 36, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "ما هو العرض الأولي الذي يظهر على الأوراق الحديثة لنبات الفول بعد ٨-١٠ أيام من الإصابة بفيروس التبرقش (Broad Bean Mottle Virus)؟",
+    options: [
+      "تلون الأوراق باللون الأحمر الداكن",
+      "شفافية العروق ثم يتلاشى ويظهر تبقع بين العروق",
+      "سقوط الأزهار وجفاف القرون",
+      "ظهور بثرات مسحوقية صفراء"
+    ],
+    correct: 1,
+    explanation: "أول أعراض المرض ظهور شفافية العروق على الأوراق الحديثة بعد ٨-١٠ أيام، ثم يتلاشى ذلك ويظهر تبقع بين العروق."
+  },
+  {
+    id: 37, chapter: 2, group: "أمراض الذرة – المجموعة الأولى",
+    text: "كيف ينتقل فيروس تبرقش الفول (Broad Bean Mottle Virus) بين النباتات بناءً على الاختبارات المذكورة؟",
+    options: [
+      "عن طريق ٥ أصناف من حشرة المن",
+      "عن طريق الخنافس",
+      "عن طريق النقل الميكانيكي فقط (حيث أعطت الحشرات نتائج سلبية)",
+      "عن طريق الجراثيم في التربة"
+    ],
+    correct: 2,
+    explanation: "ينتقل الفيروس بالنقل الميكانيكي، ورغم احتمال نقله حشرياً إلا أن الاختبارات بواسطة ٥ أصناف من المن وصنف من الخنافس أدت إلى نتائج سلبية."
+  },
+
+  // ── المجموعة الثانية: أمراض الذرة والبقوليات ──
+  {
+    id: 38, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "ما هي الأعراض المميزة للإصابة بفطر (Pythium) على البادرات الصغيرة في الذرة؟",
+    options: [
+      "ظهور بقع قصديرية على الأوراق العليا",
+      "تعفن وموت منطقة السويقة الجنينية المتوسطة بالإضافة إلى الريشة عند خروجها من البذرة",
+      "استطالة الساق بشكل مبالغ فيه مع تلون الأوراق باللون الأحمر",
+      "تكون بثرات مسحوقية صفراء على الجذور"
+    ],
+    correct: 1,
+    explanation: "الفطر ينمو بسرعة داخل الخلايا، وتتأثر بشدة منطقة السويقة الجنينية المتوسطة والريشة عند خروجها من البذرة حيث تتعفن وتموت."
+  },
+  {
+    id: 39, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "كم تقدر نسبة الخسائر السنوية الكلية في محصول حبوب الذرة بسبب مرض الذبول المتأخر (شلل الذرة)؟",
+    options: [
+      "حوالي ١٥٪ من محصول الحبوب الكلي",
+      "حوالي ٣٧٪ من محصول الحبوب الكلي",
+      "حوالي ٥-١٠٪ من محصول الحبوب الكلي",
+      "تصل إلى ١٠٠٪ في جميع الحقول"
+    ],
+    correct: 0,
+    explanation: "تقدر الخسائر بحوالي ٣٧٪ من محصول النباتات المصابة نفسها، ولكن متوسط الخسائر السنوية الكلية للمحصول ككل يُقدر بحوالي ١٥٪."
+  },
+  {
+    id: 40, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "كيف ينتشر فطر الذبول المتأخر (Cephalosporium maydis) داخل نبات الذرة وما هو النسيج الذي يهاجمه؟",
+    options: [
+      "يدخل عن طريق الثغور وينمو في نسيج الميزوفيل بالورقة",
+      "يدخل عن طريق الجذور وينمو بداخل أوعية الخشب (الأنابيب الموصلة للماء والأملاح) في الجذر والساق",
+      "يخترق الكيزان مباشرة وينمو في الحبوب",
+      "ينمو على السطح الخارجي للساق مكوناً ميسيليوم أبيض"
+    ],
+    correct: 1,
+    explanation: "يصيب الفطر النباتات في طور البادرة عن طريق الجذور، ثم ينمو بداخل أوعية الخشب المسؤولة عن نقل الماء والأملاح من الجذور إلى الأوراق."
+  },
+  {
+    id: 41, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "للحد من مرض الذبول المتأخر في الذرة، هناك ممارسة زراعية يُمنع إجراؤها تماماً. ما هي؟",
+    options: [
+      "التبكير في الزراعة",
+      "التسميد الآزوتي الجيد",
+      "الري المنتظم وقت التزهير",
+      "التوريق وتطويش النباتات"
+    ],
+    correct: 3,
+    explanation: "الامتناع عن التوريق وتطويش النباتات يُعد من أهم المعاملات الزراعية التي تفيد في تقليل الإصابة أو الضرر الناتج عن المرض."
+  },
+  {
+    id: 42, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "أي من المسببات الفطرية التالية يهاجم بذور وبادرات الذرة ويسبب في نفس الوقت أعفاناً للحبوب والكيزان؟",
+    options: [
+      "Pythium debaryanum",
+      "Uromyces viciae-fabae",
+      "Fusarium verticillioides",
+      "Erwinia chrysanthemi"
+    ],
+    correct: 2,
+    explanation: "فطريات مثل Fusarium بأنواعه و Diplodia maydis و Aspergillus تهاجم البذور والبادرات، ومعظمها يسبب أيضاً أعفاناً للحبوب والكيزان."
+  },
+  {
+    id: 43, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "تحت أي ظروف بيئية وعمرية ينتشر مرض عفن الجذور الريزوكتوني بصورة وبائية في البقوليات؟",
+    options: [
+      "طقس جاف، حرارة أعلى من ٤٠°م، ويصيب النباتات المسنة",
+      "مناخ ممطر، حرارة (٢٠-٣٠°م)، رطوبة عالية (>٨٠٪)، والبادرات والنباتات صغيرة العمر هي الأكثر قابلية",
+      "حرارة منخفضة جداً (٥-١٠°م) في مرحلة التزهير فقط",
+      "رطوبة منخفضة جداً ويصيب القرون فقط"
+    ],
+    correct: 1,
+    explanation: "ينتشر المرض وبائياً في المناخ الممطر عند حرارة ٢٠-٣٠م ورطوبة أكثر من ٨٠٪، والبادرات والنباتات الصغيرة أكثر قابلية للإصابة، ونادراً ما يصيب النباتات القديمة."
+  },
+  {
+    id: 44, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "ما هو العرض المميز لإصابة نبات الفاصوليا بفطر (Rhizoctonia solani) على الساق؟",
+    options: [
+      "تكون بثرات مسحوقية صفراء تترتب في خطوط طولية",
+      "ظهور إفرازات لزجة بيضاء ذات رائحة كريهة",
+      "تقرحات بنية اللون جافة عند سطح التربة تمتد أسفلها وقد تحيط بقاعدة الساق",
+      "شفافية في العروق يتبعها اصفرار كامل للساق"
+    ],
+    correct: 2,
+    explanation: "تظهر على الفاصوليا تقرحات بنية جافة عند سطح التربة وتمتد أسفل وأعلى السطح وقد تحيط بقاعدة الساق."
+  },
+  {
+    id: 45, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "ما هي المبيدات الفطرية الموصى بها لمعاملة التربة لمكافحة عفن الجذور الريزوكتوني في البقوليات؟",
+    options: [
+      "المضادات الحيوية البكتيرية",
+      "Captan و Thiabendazole و Benomyl",
+      "مبيدات الحشائش",
+      "المبيدات الحشرية الجهازية"
+    ],
+    correct: 1,
+    explanation: "من طرق المكافحة الكيميائية الموصى بها معاملة التربة بالمبيدات الفطرية: Benomyl و Thiabendazole و Captan."
+  },
+  {
+    id: 46, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "ماذا يحدث لنبات الفول المصاب بفيروس التبرقش (BBMV) عند الزراعة في فصل الشتاء؟",
+    options: [
+      "يتعافى النبات تماماً وتختفي الأعراض",
+      "يقتصر العرض على شفافية العروق دون أي ضرر آخر",
+      "يحدث موت خلايا (نيكروزيس) شديد، وتسود حواف الأوراق ثم الورقة بالكامل، وتُقتل القمة النامية",
+      "تتكون أورام على الجذور وتزيد نسبة العقد البكتيرية"
+    ],
+    correct: 2,
+    explanation: "في الزراعة الشتوية يكون النيكروزيس شديداً، تسود حواف الأوراق ثم يشمل اللون الأسود الورقة كلها وتُقتل القمة النامية وجميع مناطق النمو."
+  },
+  {
+    id: 47, chapter: 2, group: "أمراض الذرة – المجموعة الثانية",
+    text: "كيف يستطيع فطر (Rhizoctonia solani) البقاء والحفاظ على نفسه من موسم لآخر؟",
+    options: [
+      "عن طريق الطيران لمسافات طويلة عبر القارات",
+      "على صورة أجسام حجرية أو ميسيليوم في بقايا النباتات في التربة، أو على النباتات المعمرة، أو عن طريق البذور",
+      "عن طريق التكاثر داخل الحشرات الناقلة",
+      "يتحوصل في الهواء الجوي ولا يسقط إلا مع الأمطار"
+    ],
+    correct: 1,
+    explanation: "يبقى الفطر من موسم لآخر على صورة أجسام حجرية أو ميسيليوم في التربة ومخلفات النباتات المصابة، وعلى النباتات المعمرة، وقد ينتقل بالبذور."
+  },
+
+  // ── المجموعة الثالثة: تفاصيل دقيقة ──────────
+  {
+    id: 48, chapter: 2, group: "أمراض الذرة – المجموعة الثالثة",
+    text: "ما هو الفارق الأساسي بين مسببي حالتي عفن الجذور المبكر والمتأخر في الذرة الشامية؟",
+    options: [
+      "المبكر يسببه فطر الفيوزاريوم، والمتأخر بسبب نقص الأكسجين",
+      "المبكر يسببه نقص الأكسجين في التربة (سوء التهوية والإسراف في الري)، والمتأخر تسببه أنواع فطر Fusarium ويزداد مع شيخوخة الجذور",
+      "كلاهما يسببه فطر Pythium ولكن يختلفان في وقت الزراعة",
+      "المبكر يسببه العطش الشديد، والمتأخر تسببه البكتيريا اللزجة"
+    ],
+    correct: 1,
+    explanation: "حالة العفن المتأخر ترتبط بفطر الفيوزاريوم وشيخوخة النبات، بينما العفن المبكر حالة فسيولوجية ترجع لنقص الأكسجين بسبب سوء الصرف والري الزائد في التربة الثقيلة."
+  },
+  {
+    id: 49, chapter: 2, group: "أمراض الذرة – المجموعة الثالثة",
+    text: "في مرض عفن البذور وموت البادرات في الذرة المتسبب عن فطر Pythium، كيف تتعرف أنابيب الإنبات أو الميسيليوم على مكان الجذور؟",
+    options: [
+      "عن طريق الجذب الكيميائي",
+      "عن طريق التيارات الهوائية داخل التربة",
+      "عن طريق الحشرات التي تحمل الجراثيم للجذر",
+      "عن طريق البحث العشوائي والنمو الكثيف"
+    ],
+    correct: 0,
+    explanation: "تلامس أنابيب الإنبات أو الميسيليوم أنسجة البذرة أو البادرة بواسطة الجذب الكيميائي من العائل، أو بمجرد تواجدها بالقرب من الجزء النباتي."
+  },
+  {
+    id: 50, chapter: 2, group: "أمراض الذرة – المجموعة الثالثة",
+    text: "ماذا يُقصد بمصطلح عفن الساق المركب المرتبط بمرض الذبول المتأخر (Cephalosporium maydis) في الذرة؟",
+    options: [
+      "تحول الساق لكتلة متعفنة بسبب البكتيريا والفيروسات معاً",
+      "إصابة النبات بكائنات أخرى ثانوية تزيد من تعفن الساق بعد أن يمهد لها فطر الذبول المتأخر الطريق",
+      "العفن الذي يصيب الساق والكوز معاً في نفس الوقت",
+      "العفن الجاف الذي يؤدي لانكسار الساق لجزئين"
+    ],
+    correct: 1,
+    explanation: "عندما يصيب الفطر الأولي النبات، تصبح النباتات مهيأة للإصابة بكائنات ثانوية تزيد من التعفن، وتعرف هذه الحالة المتقدمة بـ عفن الساق المركب."
+  },
+  {
+    id: 51, chapter: 2, group: "أمراض الذرة – المجموعة الثالثة",
+    text: "في مرض عفن الجذور الريزوكتوني في البقوليات، أين تصل نسبة الخسائر إلى ١٠٠٪، وهل يقتصر ضرره على الجذور فقط؟",
+    options: [
+      "في الأراضي المكشوفة؛ ويقتصر ضرره على الجذور فقط",
+      "في البيوت المحمية؛ ولا يقتصر على الجذور بل قد يسبب أعراض لفحة للأوراق والأزهار والقرون",
+      "في الحقول المروية بالرش؛ ويصيب البذور المخزنة فقط",
+      "في الأراضي الرملية؛ ويصيب القمم النامية فقط"
+    ],
+    correct: 1,
+    explanation: "تصل الخسائر لـ ١٠٠٪ داخل البيوت المحمية، ولا يقتصر على عفن الجذور والذبول بل يمكن أن يسبب أعراض لفحة (Blight) تصيب الأوراق وأعناقها والأزهار والقرون."
+  },
+  {
+    id: 52, chapter: 2, group: "أمراض الذرة – المجموعة الثالثة",
+    text: "متى تشتد الإصابة بمرض عفن قطع التقاوي وعدم إنباتها في البطاطس مؤدية لغياب الكثير من الجور في الحقل؟",
+    options: [
+      "عند زراعة العروة النيلي",
+      "عند زراعة العروة الشتوية",
+      "عند الحصاد الآلي للدرنات",
+      "عند تخزين البطاطس في الثلاجات"
+    ],
+    correct: 0,
+    explanation: "تظهر الأعراض كغياب جور كثيرة خاصة عند زراعة العروة النيلي، لأن الطقس يكون حاراً مع الرطوبة المرتفعة مما ينشط فطريات العفن في التربة لتصيب التقاوي."
+  }
+
+];
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let answers = {};          // {qId: choiceIndex}
+let submitted = false;
+let currentFilter = 'all';
+let currentChapter = 1;
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+function init() {
+  answers = {};
+  submitted = false;
+  currentFilter = 'all';
+  document.getElementById('resultsScreen').classList.remove('show');
+  document.getElementById('quizMode').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+  updateStats();
+  renderQuestions();
+}
+
+function filterChapter(ch) {
+  currentChapter = ch;
+  document.querySelectorAll('.chapter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-chapter="${ch}"]`).classList.add('active');
+  init();
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderQuestions();
+}
+
+// ═══════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════
+function getFilteredQuestions() {
+  const chapterQs = questions.filter(q => q.chapter === currentChapter);
+  if (currentFilter === 'all') return chapterQs;
+  if (currentFilter === 'unanswered') return chapterQs.filter(q => answers[q.id] === undefined);
+  if (currentFilter === 'wrong') return chapterQs.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.correct);
+  return chapterQs;
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const filtered = getFilteredQuestions();
+  const allChapter = questions.filter(q => q.chapter === currentChapter);
+
+  // Group by group name
+  const groups = {};
+  filtered.forEach(q => {
+    if (!groups[q.group]) groups[q.group] = [];
+    groups[q.group].push(q);
+  });
+
+  let html = '';
+  if (filtered.length === 0) {
+    html = `<div style="text-align:center;padding:40px;color:var(--text-muted);">
+      <div style="font-size:2rem;margin-bottom:12px;">✅</div>
+      <p>لا توجد أسئلة تطابق هذا الفلتر</p>
+    </div>`;
+  } else {
+    for (const [grpName, grpQs] of Object.entries(groups)) {
+      html += `
+        <div class="chapter-divider">
+          <div class="chapter-divider-line"></div>
+          <div class="chapter-divider-label">🌾 ${grpName}</div>
+          <div class="chapter-divider-line"></div>
+        </div>`;
+
+      grpQs.forEach((q, idx) => {
+        const globalIdx = allChapter.findIndex(x => x.id === q.id) + 1;
+        const userAnswer = answers[q.id];
+        const answered = userAnswer !== undefined;
+
+        const letters = ['أ', 'ب', 'ج', 'د'];
+
+        let optionsHtml = q.options.map((opt, i) => {
+          let cls = '';
+          let disabled = answered ? 'disabled' : '';
+          if (answered) {
+            if (i === q.correct) cls = 'correct reveal';
+            else if (i === userAnswer && userAnswer !== q.correct) cls = 'wrong';
+          }
+          return `<button class="option-btn ${cls}" ${disabled} onclick="answer(${q.id}, ${i})">
+            <span class="opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        let expHtml = '';
+        if (answered) {
+          const icon = userAnswer === q.correct ? '✅' : '❌';
+          expHtml = `<div class="explanation">
+            <strong>${icon} التفسير</strong>
+            ${q.explanation}
+          </div>`;
+        }
+
+        html += `
+          <div class="question-card" id="qcard-${q.id}">
+            <div class="q-meta">
+              <span class="q-number">سؤال ${globalIdx}</span>
+              <span class="q-chapter-tag">${q.group}</span>
+            </div>
+            <div class="q-text">${q.text}</div>
+            <div class="options">${optionsHtml}</div>
+            ${expHtml}
+          </div>`;
+      });
+    }
+  }
+
+  container.innerHTML = html;
+  updateStats();
+}
+
+// ═══════════════════════════════════════════
+//  ANSWER
+// ═══════════════════════════════════════════
+function answer(qId, choiceIdx) {
+  if (answers[qId] !== undefined) return;
+  answers[qId] = choiceIdx;
+  updateStats();
+
+  // Re-render just this card
+  const q = questions.find(x => x.id === qId);
+  const card = document.getElementById(`qcard-${qId}`);
+  const btns = card.querySelectorAll('.option-btn');
+  const letters = ['أ', 'ب', 'ج', 'د'];
+
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    btn.querySelector('.opt-letter').textContent = letters[i];
+    if (i === q.correct) btn.classList.add('correct', 'reveal');
+    if (i === choiceIdx && choiceIdx !== q.correct) btn.classList.add('wrong');
+  });
+
+  const icon = choiceIdx === q.correct ? '✅' : '❌';
+  const expDiv = document.createElement('div');
+  expDiv.className = 'explanation';
+  expDiv.innerHTML = `<strong>${icon} التفسير</strong>${q.explanation}`;
+  card.appendChild(expDiv);
+
+  // Check if all answered
+  const allChapter = questions.filter(x => x.chapter === currentChapter);
+  const allAnswered = allChapter.every(x => answers[x.id] !== undefined);
+  document.getElementById('submitBtn').disabled = !allAnswered;
+}
+
+// ═══════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════
+function updateStats() {
+  const allChapter = questions.filter(q => q.chapter === currentChapter);
+  const total = allChapter.length;
+  const answeredCount = allChapter.filter(q => answers[q.id] !== undefined).length;
+  const correctCount = allChapter.filter(q => answers[q.id] === q.correct).length;
+  const wrongCount = answeredCount - correctCount;
+  const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+  document.getElementById('progressFill').style.width = `${(answeredCount / total) * 100}%`;
+  document.getElementById('progressCount').textContent = `${answeredCount} / ${total}`;
+  document.getElementById('scoreCorrect').textContent = correctCount;
+  document.getElementById('scoreWrong').textContent = wrongCount;
+  document.getElementById('scoreTotal').textContent = answeredCount > 0 ? pct + '%' : '—';
+}
+
+// ═══════════════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════════════
+function submitAll() {
+  submitted = true;
+  const allChapter = questions.filter(q => q.chapter === currentChapter);
+  const total = allChapter.length;
+  const correctCount = allChapter.filter(q => answers[q.id] === q.correct).length;
+  const wrongCount = total - correctCount;
+  const pct = Math.round((correctCount / total) * 100);
+
+  let icon = '😟', title = 'تحتاج مزيداً من المراجعة';
+  if (pct >= 90) { icon = '🏆'; title = 'ممتاز! أداء رائع'; }
+  else if (pct >= 75) { icon = '🌟'; title = 'جيد جداً! استمر'; }
+  else if (pct >= 60) { icon = '👍'; title = 'جيد، راجع الأخطاء'; }
+  else if (pct >= 50) { icon = '📚'; title = 'مقبول، تحتاج مراجعة'; }
+
+  document.getElementById('resultIcon').textContent = icon;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultPct').textContent = pct + '%';
+  document.getElementById('rbCorrect').textContent = correctCount;
+  document.getElementById('rbWrong').textContent = wrongCount;
+  document.getElementById('rbTotal').textContent = total;
+
+  document.getElementById('quizMode').style.display = 'none';
+  document.getElementById('resultsScreen').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ═══════════════════════════════════════════
+//  RESET / REVIEW
+// ═══════════════════════════════════════════
+function resetQuiz() {
+  answers = {};
+  submitted = false;
+  document.getElementById('resultsScreen').classList.remove('show');
+  document.getElementById('quizMode').style.display = 'block';
+  currentFilter = 'all';
+  document.querySelectorAll('.filter-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === 0);
+  });
+  updateStats();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reviewWrong() {
+  document.getElementById('resultsScreen').classList.remove('show');
+  document.getElementById('quizMode').style.display = 'block';
+  currentFilter = 'wrong';
+  document.querySelectorAll('.filter-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === 2);
+  });
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Start ──
+init();
+</script>
+</body>
+</html>
